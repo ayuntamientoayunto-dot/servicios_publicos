@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Agua Potable - Coalcomán</title>
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-logo">
+    <div class="logo-circle">💧</div>
+    <div class="topbar-title">
+      Agua Potable
+      <small>H. Ayuntamiento de Coalcomán</small>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="nav-item" onclick="navigate('login', this)">Login</div>
+  <div class="nav-item active" onclick="navigate('agregar', this)">Agregar toma</div>
+  <div class="nav-item" onclick="navigate('buscar', this)">Buscar</div>
+  <div class="nav-item" onclick="navigate('recibo', this)">Recibo</div>
+  <div class="nav-item" onclick="navigate('corte', this)">Corte de caja</div>
+</div>
+
+<div class="content">
+
+<!-- ================= AGREGAR ================= -->
+<div class="view active" id="view-agregar">
+
+<h2 class="page-title">Agregar toma</h2>
+
+<div class="card">
+
+<div class="form-grid">
+  <input id="nombre_dueno" type="text" placeholder="Nombre del dueño">
+  <input id="numero_contrato" type="text" placeholder="Número de contrato">
+  <input id="numero_predial" type="text" placeholder="Número predial">
+</div>
+
+<div class="form-grid">
+  <input id="precio" type="number" placeholder="Precio del servicio" step="0.01" min="0">
+  <input id="calle" type="text" placeholder="Domicilio">
+  <input id="colonia" type="text" placeholder="Colonia">
+</div>
+
+<input id="localidad" type="text" placeholder="Localidad / Rancho">
+
+<div class="form-grid">
+  <select id="tipo_contrato">
+    <option value="">Tipo de contrato</option>
+    <option>Doméstica</option>
+    <option>Comercial</option>
+    <option>Rústica</option>
+    <option>Industrial</option>
+  </select>
+
+  <select id="periodo_pago">
+    <option>Anual</option>
+    <option>Mensual</option>
+    <option>Bimestral</option>
+  </select>
+
+  <select id="metodo_pago">
+    <option>Efectivo</option>
+    <option>Transferencia</option>
+    <option>Tarjeta</option>
+  </select>
+</div>
+
+<textarea id="observaciones" placeholder="Observaciones"></textarea>
+
+<button class="btn primary" onclick="guardarLote()">Guardar registro</button>
+
+</div>
+</div>
+
+<!-- ================= BUSCAR ================= -->
+<div class="view" id="view-buscar">
+
+<h2 class="page-title">Buscar contribuyente</h2>
+
+<div class="card">
+  <div class="search-row">
+    <input type="text" placeholder="Buscar por nombre o domicilio">
+    <button class="btn primary" onclick="buscarDemo()">Buscar</button>
+    <button class="btn" onclick="filtrarRetardo()">⚠ Con retardo</button>
+    <button class="btn" onclick="mostrarTodos()">Mostrar todos</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contrato</th>
+        <th>Predial</th>
+        <th>Domicilio</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ejemplo Demo</td>
+        <td>1234</td>
+        <td>1234</td>
+        <td>Col. Centro</td>
+        <td>Activo</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<!-- ================= RECIBO ================= -->
+<div class="view" id="view-recibo">
+
+<h2 class="page-title">Generar recibo</h2>
+
+<div class="card">
+
+<select id="select_contribuyente"></select>
+
+<input id="fecha_inicio" type="date">
+<input id="fecha_fin" type="date">
+
+<select id="metodo_pago_recibo">
+  <option>Efectivo</option>
+  <option>Tarjeta</option>
+</select>
+
+<input id="cajero" type="text" placeholder="Nombre del cajero">
+
+<button class="btn primary" onclick="generarRecibo()">Generar recibo</button>
+
+</div>
+
+<div class="card">
+  <h3>Vista previa</h3>
+  <div id="recibo_preview"></div>
+</div>
+
+</div>
+
+<!-- ================= CORTE ================= -->
+<div class="view" id="view-corte">
+
+<h2 class="page-title">Corte de caja</h2>
+
+<div class="card">
+
+<div class="form-grid">
+  <button class="btn">Día</button>
+  <button class="btn">Semana</button>
+  <button class="btn">Mes</button>
+</div>
+
+<div class="filtros-corte">
+  <label>Desde: <input type="date" id="fecha_inicio"></label>
+  <label>Hasta: <input type="date" id="fecha_fin"></label>
+  <button onclick="renderCorte()">Filtrar</button>
+  <button onclick="limpiarFiltros()">Limpiar</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Folio</th>
+      <th>Nombre</th>
+      <th>Total</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+</div>
+</div>
+
+<!-- =========== LOGIN ============= -->
+ <div class="view" id="view-login">
+
+  <div class="login-wrap">
+    <div class="card" style="max-width:300px; margin:auto;">
+
+      <h2>Iniciar sesión</h2>
+
+      <input id="user" type="text" placeholder="Usuario">
+      <input id="pass" type="password" placeholder="Contraseña">
+
+      <button class="btn primary" onclick="login()">Entrar</button>
+
+    </div>
+  </div>
+
+</div>
+
+</div>
+</div>
+</div>
+<script src="./js/app.js"></script>
+</body>
+</html>
+
